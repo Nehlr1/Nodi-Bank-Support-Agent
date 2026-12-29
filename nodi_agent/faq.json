@@ -1,0 +1,152 @@
+[
+  {
+    "id": "F01",
+    "question": "What documents do I need to open a savings account?",
+    "answer": "You need your National ID (NID), two passport-size photographs, and the photograph and NID of your nominee. The minimum initial deposit is BDT 1,000.",
+    "localized_answers": {
+      "english": "You need your National ID (NID), two passport-size photographs, and the photograph and NID of your nominee. The minimum initial deposit is BDT 1,000.",
+      "bangla": "আপনার জাতীয় পরিচয়পত্র (এনআইডি), দুই কপি পাসপোর্ট সাইজের ছবি এবং আপনার নমিনির ছবি ও এনআইডি লাগবে। ন্যূনতম প্রাথমিক জমা ১,০০০ টাকা।",
+      "banglish": "Apnar National ID (NID), dui copy passport-size chhobi, ebong apnar nominee-r chhobi o NID lagbe. Minimum initial deposit BDT 1,000."
+    }
+  },
+  {
+    "id": "F02",
+    "question": "What is the interest rate on a savings account?",
+    "answer": "The savings account interest rate is 4.5% per year, credited every six months (June and December).",
+    "localized_answers": {
+      "english": "The savings account interest rate is 4.5% per year, credited every six months (June and December).",
+      "bangla": "সেভিংস অ্যাকাউন্টের সুদের হার বছরে ৪.৫%, যা প্রতি ছয় মাসে (জুন ও ডিসেম্বরে) জমা করা হয়।",
+      "banglish": "Savings account-er interest rate bochhore 4.5%, ja proti chhoy mash-e (June o December-e) joma kora hoy."
+    }
+  },
+  {
+    "id": "F03",
+    "question": "What is the annual fee for a debit card?",
+    "answer": "The debit card annual fee is BDT 500 plus VAT. The fee is waived for the first year.",
+    "localized_answers": {
+      "english": "The debit card annual fee is BDT 500 plus VAT. The fee is waived for the first year.",
+      "bangla": "ডেবিট কার্ডের বার্ষিক ফি ৫০০ টাকা এবং এর সঙ্গে ভ্যাট প্রযোজ্য। প্রথম বছরের ফি মওকুফ।",
+      "banglish": "Debit card-er annual fee BDT 500 plus VAT. Prothom bochhor-er fee mowkuf."
+    }
+  },
+  {
+    "id": "F04",
+    "question": "What should I do if my card is lost or stolen?",
+    "answer": "Block your card immediately through the Nodi Bank app or by calling our 24/7 hotline at 09610-000000. A replacement card can be collected from your branch within 7 working days.",
+    "localized_answers": {
+      "english": "Block your card immediately through the Nodi Bank app or by calling our 24/7 hotline at 09610-000000. A replacement card can be collected from your branch within 7 working days.",
+      "bangla": "নদী ব্যাংক অ্যাপের মাধ্যমে অথবা আমাদের ২৪/৭ হটলাইন ০৯৬১০-০০০০০০ নম্বরে কল করে এখনই আপনার কার্ড ব্লক করুন। ৭ কর্মদিবসের মধ্যে আপনার শাখা থেকে নতুন কার্ড সংগ্রহ করা যাবে।",
+      "banglish": "Nodi Bank app diye othoba amader 24/7 hotline 09610-000000 number-e call kore ekhoni apnar card block korun. 7 kormodibosh-er moddhe apnar branch theke replacement card shongroho kora jabe."
+    }
+  },
+  {
+    "id": "F05",
+    "question": "What are the fund transfer limits in the app?",
+    "answer": "Through the app, you can transfer up to BDT 300,000 per day via NPSB and up to BDT 500,000 per day via BEFTN.",
+    "localized_answers": {
+      "english": "Through the app, you can transfer up to BDT 300,000 per day via NPSB and up to BDT 500,000 per day via BEFTN.",
+      "bangla": "অ্যাপের মাধ্যমে আপনি NPSB-তে দিনে সর্বোচ্চ ৩,০০,০০০ টাকা এবং BEFTN-এ দিনে সর্বোচ্চ ৫,০০,০০০ টাকা ট্রান্সফার করতে পারবেন।",
+      "banglish": "App diye apni NPSB-te dine shorboccho BDT 300,000 ebong BEFTN-e dine shorboccho BDT 500,000 transfer korte parben."
+    }
+  },
+  {
+    "id": "F06",
+    "question": "How do I reset my app password?",
+    "answer": "Tap \"Forgot Password\" on the login screen, enter your registered mobile number, and enter the OTP sent to you. You can then set a new password.",
+    "localized_answers": {
+      "english": "Tap \"Forgot Password\" on the login screen, enter your registered mobile number, and enter the OTP sent to you. You can then set a new password.",
+      "bangla": "লগইন স্ক্রিনে \"Forgot Password\"-এ ট্যাপ করুন, আপনার নিবন্ধিত মোবাইল নম্বর দিন এবং আপনাকে পাঠানো ওটিপি লিখুন। এরপর নতুন পাসওয়ার্ড সেট করতে পারবেন।",
+      "banglish": "Login screen-e \"Forgot Password\"-e tap korun, apnar registered mobile number din, ebong apnake pathano OTP likhun. Erpor notun password set korte parben."
+    }
+  },
+  {
+    "id": "F07",
+    "question": "What are the branch opening hours?",
+    "answer": "Branches are open Sunday to Thursday, 10:00 am to 4:00 pm. Branches are closed on Fridays, Saturdays and government holidays.",
+    "localized_answers": {
+      "english": "Branches are open Sunday to Thursday, 10:00 am to 4:00 pm. Branches are closed on Fridays, Saturdays and government holidays.",
+      "bangla": "শাখা রবিবার থেকে বৃহস্পতিবার সকাল ১০:০০টা থেকে বিকেল ৪:০০টা পর্যন্ত খোলা থাকে। শুক্রবার, শনিবার ও সরকারি ছুটির দিনে শাখা বন্ধ থাকে।",
+      "banglish": "Branch Robibar theke Brihoshpotibar shokal 10:00 ta theke bikel 4:00 ta porjonto khola thake. Shukrobar, Shonibar o shorkari chhutir dine branch bondho thake."
+    }
+  },
+  {
+    "id": "F08",
+    "question": "ব্যক্তিগত ঋণের জন্য কারা আবেদন করতে পারবেন?",
+    "answer": "ন্যূনতম মাসিক আয় ৩০,০০০ টাকা এবং বর্তমান চাকরিতে কমপক্ষে এক বছরের অভিজ্ঞতা থাকলে যেকোনো বেতনভুক্ত ব্যক্তি ব্যক্তিগত ঋণের জন্য আবেদন করতে পারবেন।",
+    "localized_answers": {
+      "english": "Any salaried person with a minimum monthly income of BDT 30,000 and at least one year of experience in their current job can apply for a personal loan.",
+      "bangla": "ন্যূনতম মাসিক আয় ৩০,০০০ টাকা এবং বর্তমান চাকরিতে কমপক্ষে এক বছরের অভিজ্ঞতা থাকলে যেকোনো বেতনভুক্ত ব্যক্তি ব্যক্তিগত ঋণের জন্য আবেদন করতে পারবেন।",
+      "banglish": "Minimum mashik aay BDT 30,000 ebong bortoman chakri-te komopokkhe ek bochhor-er obhiggota thakle jekono betonbhukto byakti personal loan-er jonno abedon korte parben."
+    }
+  },
+  {
+    "id": "F09",
+    "question": "ক্রেডিট কার্ডের বিল পরিশোধের শেষ তারিখ কবে?",
+    "answer": "স্টেটমেন্ট তৈরির তারিখ থেকে ২০ দিনের মধ্যে ক্রেডিট কার্ডের বিল পরিশোধ করতে হবে। দেরিতে পরিশোধ করলে ৫০০ টাকা বিলম্ব ফি প্রযোজ্য।",
+    "localized_answers": {
+      "english": "Credit card bills must be paid within 20 days of the statement date. A late fee of BDT 500 applies to late payments.",
+      "bangla": "স্টেটমেন্ট তৈরির তারিখ থেকে ২০ দিনের মধ্যে ক্রেডিট কার্ডের বিল পরিশোধ করতে হবে। দেরিতে পরিশোধ করলে ৫০০ টাকা বিলম্ব ফি প্রযোজ্য।",
+      "banglish": "Statement toirir tarikh theke 20 din-er moddhe credit card-er bill porishodh korte hobe. Derite porishodh korle BDT 500 late fee projojjo."
+    }
+  },
+  {
+    "id": "F10",
+    "question": "আমার অ্যাকাউন্ট ডরমেন্ট হয়ে গেছে, কী করব?",
+    "answer": "টানা দুই বছর কোনো লেনদেন না হলে অ্যাকাউন্ট ডরমেন্ট হয়ে যায়। অ্যাকাউন্ট সচল করতে আপনার এনআইডি নিয়ে নিজ শাখায় যোগাযোগ করুন।",
+    "localized_answers": {
+      "english": "An account becomes dormant after two consecutive years without any transactions. To reactivate it, please visit your own branch with your NID.",
+      "bangla": "টানা দুই বছর কোনো লেনদেন না হলে অ্যাকাউন্ট ডরমেন্ট হয়ে যায়। অ্যাকাউন্ট সচল করতে আপনার এনআইডি নিয়ে নিজ শাখায় যোগাযোগ করুন।",
+      "banglish": "Tana dui bochhor kono lenden na hole account dormant hoye jay. Account shochol korte apnar NID niye nijer branch-e jogajog korun."
+    }
+  },
+  {
+    "id": "F11",
+    "question": "How long does inward foreign remittance take?",
+    "answer": "Inward foreign remittance is credited to your Nodi Bank account within one working day of receipt.",
+    "localized_answers": {
+      "english": "Inward foreign remittance is credited to your Nodi Bank account within one working day of receipt.",
+      "bangla": "বিদেশ থেকে আসা রেমিট্যান্স ব্যাংকে পৌঁছানোর এক কর্মদিবসের মধ্যে আপনার নদী ব্যাংক অ্যাকাউন্টে জমা হয়।",
+      "banglish": "Bidesh theke asha remittance bank-e pouchhanor ek kormodibosh-er moddhe apnar Nodi Bank account-e joma hoy."
+    }
+  },
+  {
+    "id": "F12",
+    "question": "How do I get a new cheque book?",
+    "answer": "Request a cheque book through the app or at your branch. A 25-leaf cheque book costs BDT 250 and is ready for collection at your branch within 5 working days.",
+    "localized_answers": {
+      "english": "Request a cheque book through the app or at your branch. A 25-leaf cheque book costs BDT 250 and is ready for collection at your branch within 5 working days.",
+      "bangla": "অ্যাপের মাধ্যমে অথবা আপনার শাখায় চেক বইয়ের জন্য অনুরোধ করুন। ২৫ পাতার চেক বইয়ের দাম ২৫০ টাকা এবং ৫ কর্মদিবসের মধ্যে আপনার শাখা থেকে সংগ্রহ করা যাবে।",
+      "banglish": "App diye othoba apnar branch-e cheque book-er jonno request korun. 25 patar cheque book-er dam BDT 250 ebong 5 kormodibosh-er moddhe apnar branch theke shongroho kora jabe."
+    }
+  },
+  {
+    "id": "F13",
+    "question": "মোবাইল অ্যাপে লগইন করতে পারছি না, কী করব?",
+    "answer": "প্রথমে অ্যাপটি সর্বশেষ সংস্করণে আপডেট করুন। তিনবার ভুল পাসওয়ার্ড দিলে অ্যাকাউন্ট ৩০ মিনিটের জন্য লক থাকে। সমস্যা থাকলে \"Forgot Password\" ব্যবহার করে পাসওয়ার্ড রিসেট করুন।",
+    "localized_answers": {
+      "english": "First, update the app to the latest version. If you enter the wrong password three times, the account stays locked for 30 minutes. If the problem continues, reset your password using \"Forgot Password\".",
+      "bangla": "প্রথমে অ্যাপটি সর্বশেষ সংস্করণে আপডেট করুন। তিনবার ভুল পাসওয়ার্ড দিলে অ্যাকাউন্ট ৩০ মিনিটের জন্য লক থাকে। সমস্যা থাকলে \"Forgot Password\" ব্যবহার করে পাসওয়ার্ড রিসেট করুন।",
+      "banglish": "Prothome app-ti latest version-e update korun. Tinbar bhul password dile account 30 minute-er jonno lock thake. Shomossha thakle \"Forgot Password\" byabohar kore password reset korun."
+    }
+  },
+  {
+    "id": "F14",
+    "question": "How can I get an account statement?",
+    "answer": "Account statements can be downloaded free of charge from the app. A printed statement from a branch costs BDT 200.",
+    "localized_answers": {
+      "english": "Account statements can be downloaded free of charge from the app. A printed statement from a branch costs BDT 200.",
+      "bangla": "অ্যাপ থেকে বিনামূল্যে অ্যাকাউন্ট স্টেটমেন্ট ডাউনলোড করা যায়। শাখা থেকে প্রিন্ট করা স্টেটমেন্ট নিতে ২০০ টাকা লাগে।",
+      "banglish": "App theke bina khoroche account statement download kora jay. Branch theke printed statement nite BDT 200 lage."
+    }
+  },
+  {
+    "id": "F15",
+    "question": "How do I make a complaint?",
+    "answer": "Complaints are handled by our Customer Service and Complaint Management Cell. You will receive a reference number, and complaints are resolved within 7 working days.",
+    "localized_answers": {
+      "english": "Complaints are handled by our Customer Service and Complaint Management Cell. You will receive a reference number, and complaints are resolved within 7 working days.",
+      "bangla": "অভিযোগ আমাদের Customer Service and Complaint Management Cell দেখে। আপনি একটি রেফারেন্স নম্বর পাবেন এবং ৭ কর্মদিবসের মধ্যে অভিযোগের নিষ্পত্তি করা হয়।",
+      "banglish": "Obhijog amader Customer Service and Complaint Management Cell dekhe. Apni ekta reference number paben ebong 7 kormodibosh-er moddhe obhijog-er nishpotti kora hoy."
+    }
+  }
+]

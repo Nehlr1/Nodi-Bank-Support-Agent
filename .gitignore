@@ -1,3 +1,6 @@
 .env
 TASK.docx
 doc/
+.venv/
+logs/
+__pycache__/
