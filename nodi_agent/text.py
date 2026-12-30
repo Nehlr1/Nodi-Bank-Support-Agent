@@ -181,14 +181,16 @@ def detect_language(text: str, previous: str = "english") -> str:
     return "banglish" if banglish >= english else "english"
 
 
-_CLOSING = frozenset(
-    _words("thanks thank thankyou thx bye goodbye dhonnobad dhonnobaad hafez ধন্যবাদ বিদায় হাফেজ থ্যাংকস বাই")
-)
+_THANKS = frozenset(_words("thanks thank thankyou thx dhonnobad dhonnobaad ধন্যবাদ থ্যাংকস"))
+_GOODBYE = frozenset(_words("bye goodbye hafez বিদায় হাফেজ বাই"))
 
 
-def is_closing(text: str) -> bool:
-    """Whether a message already routed as a greeting says thanks or goodbye."""
-    return not _CLOSING.isdisjoint(_words(text))
+def closing_kind(text: str) -> str | None:
+    """Whether a message already routed as a greeting says "thanks" or "goodbye". Thanks wins when it says both."""
+    words = _words(text)
+    if not _THANKS.isdisjoint(words):
+        return "thanks"
+    return None if _GOODBYE.isdisjoint(words) else "goodbye"
 
 
 _YES = frozenset(_words("yes yeah yep yup sure ji haan haa han hae hya hyan হ্যাঁ হ্যা হাঁ জি জ্বি জী জ্বী"))

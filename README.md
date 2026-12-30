@@ -20,6 +20,30 @@ Sample account: `1234567890`, OTP `482916`. Some messages to try:
 - `amar card hariye geche, ki korbo?`
 - `আমার ব্যালেন্স কত?`
 
+### Run it in your browser
+
+After setup, start the local API server from the project folder.
+
+```bash
+uv run --env-file .env uvicorn --factory nodi_agent.api:create_app
+```
+
+Open the [interactive API docs](http://127.0.0.1:8000/docs), expand **POST /chat**, and click **Try it out**. Replace the example request body with the JSON below, then click **Execute**.
+
+```json
+{
+  "message": "What is my balance?"
+}
+```
+
+The API returns `session_id`, `reply`, `citations` and `handoff`. Copy the returned `session_id` into your next request to continue the conversation. Omit `session_id` to start a new conversation. Restarting the server clears existing sessions.
+
+You can also send a message from a second terminal.
+
+```bash
+curl localhost:8000/chat -H 'Content-Type: application/json' -d '{"message": "What is my balance?"}'
+```
+
 ### Other commands
 
 ```bash
@@ -27,14 +51,7 @@ uv run pytest -q                                                            # of
 uv run python -m evals.run --report                                         # evaluation table from stored results, no key needed
 uv run --env-file .env python -m evals.run                                  # evaluation: runs any case without a stored result
 uv run --env-file .env python -m nodi_agent.cli --simulate-primary-failure  # force the fallback model
-uv run --env-file .env uvicorn --factory nodi_agent.api:create_app          # REST API on port 8000
 ```
-
-```bash
-curl localhost:8000/chat -H 'Content-Type: application/json' -d '{"message": "What is my balance?"}'
-```
-
-The API returns `session_id`, `reply`, `citations` and `handoff`. Send the `session_id` back to continue the conversation.
 
 The repository includes stored results for all 45 cases, so the evaluation command makes no model calls at first. To run it live, move `evals/results/*.jsonl` to another folder first.
 
@@ -93,6 +110,6 @@ With more time, I would first test on real, anonymized messages with a Bangla-sp
 
 ## Use of AI coding assistants
 
-I used Claude Code throughout this project. It drafted the design and the implementation plan, and wrote most of the code, tests, evaluation cases and documents. I approved the design, decided when each task started, and asked for code reviews and fixes.
+I used Claude Code throughout this project. It drafted the implementation plan, and wrote most of the code, tests, evaluation cases and documents. I decided the design, decided when each task started, and asked for code reviews and fixes.
 
 Claude Code also ran the live evaluation and did the blind review of its results. That review is therefore not independent, as [EVAL.md](EVAL.md) explains.

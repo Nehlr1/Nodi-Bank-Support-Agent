@@ -473,7 +473,14 @@ def test_greeting_never_confirms_a_block(chat):
 
 @pytest.mark.parametrize(
     "message, expected",
-    [("Thanks, bye", "You're welcome"), ("ধন্যবাদ", "আপনাকেও ধন্যবাদ"), ("dhonnobad bhai", "Apnakeo dhonnobad")],
+    [
+        ("Thanks, bye", "You're welcome"),
+        ("ধন্যবাদ", "আপনাকেও ধন্যবাদ"),
+        ("dhonnobad bhai", "Apnakeo dhonnobad"),
+        ("bye", "Goodbye"),
+        ("বিদায়", "ভালো থাকবেন"),
+        ("bye bhai", "Bhalo thakben"),
+    ],
 )
 def test_thanks_or_goodbye_gets_a_closing_reply(chat, message, expected):
     c = chat(route("greeting"))

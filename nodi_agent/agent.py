@@ -14,7 +14,7 @@ import groq
 from nodi_agent.bank import MAX_FAILURES, Bank
 from nodi_agent.llm import LLM, InvalidGeneration, LLMUnavailable
 from nodi_agent.log import Logger, mask
-from nodi_agent.text import Credentials, detect_language, is_closing, offers_otp, parse_credentials, redact, yes_no
+from nodi_agent.text import Credentials, closing_kind, detect_language, offers_otp, parse_credentials, redact, yes_no
 
 FAQ = {entry["id"]: entry for entry in json.loads(Path(__file__).with_name("faq.json").read_text(encoding="utf-8"))}
 
@@ -164,10 +164,15 @@ _TEXT = {
         "bangla": "আমি নদী ব্যাংকের সহকারী। কীভাবে সাহায্য করতে পারি, লিখুন।",
         "banglish": "Ami Nodi Bank-er assistant. Kibhabe shahajjo korte pari, likhun.",
     },
-    "closing": {
+    "thanks": {
         "english": "You're welcome. Message us any time you need help.",
         "bangla": "আপনাকেও ধন্যবাদ। প্রয়োজন হলে যেকোনো সময় লিখুন।",
         "banglish": "Apnakeo dhonnobad. Proyojon hole jekono shomoy likhun.",
+    },
+    "goodbye": {
+        "english": "Goodbye. Message us any time you need help.",
+        "bangla": "ভালো থাকবেন। প্রয়োজন হলে যেকোনো সময় লিখুন।",
+        "banglish": "Bhalo thakben. Proyojon hole jekono shomoy likhun.",
     },
     "clarify": {
         "english": "Please tell me what you need help with.",
@@ -405,7 +410,7 @@ class Agent:
         elif session.pending_actions or turn.has_credentials:
             self._account_action(turn, "verify")
         else:
-            greeting = "closing" if is_closing(turn.message) else "greeting"
+            greeting = closing_kind(turn.message) or "greeting"
             turn.say(greeting if route.kind == "greeting" else "clarify")
 
     def _route(self, turn: _Turn, pending: list[str]) -> _Route | None:
