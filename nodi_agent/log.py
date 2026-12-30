@@ -2,6 +2,7 @@
 
 import json
 import logging
+import sys
 from datetime import UTC, datetime
 from math import isfinite
 from pathlib import Path
@@ -63,5 +64,9 @@ class Logger:
                     record[key] = mask(value)
                 elif key in _CODES and value in _CODES[key]:
                     record[key] = value
-        with self._path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
+        line = json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n"
+        try:
+            with self._path.open("a", encoding="utf-8") as f:
+                f.write(line)
+        except OSError as error:  # A full disk must not hide the result of a bank action from the customer.
+            print(f"telemetry write failed: {type(error).__name__}", file=sys.stderr)

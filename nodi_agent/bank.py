@@ -4,7 +4,7 @@ from copy import deepcopy
 from threading import Lock
 
 _OTP = "482916"  # fixed by the brief
-_MAX_FAILURES = 3
+MAX_FAILURES = 3
 _ACCOUNTS = {
     "1234567890": {"balance": 45250.75, "status": "active", "card_last4": "4521", "card_status": "active"},
     "2233445566": {"balance": 120000.00, "status": "active", "card_last4": "7788", "card_status": "blocked"},
@@ -21,7 +21,7 @@ class Bank:
         self._lock = Lock()
 
     def is_locked(self, account_id: str) -> bool:
-        return self._failures.get(account_id, 0) >= _MAX_FAILURES
+        return self._failures.get(account_id, 0) >= MAX_FAILURES
 
     def verify_customer(self, account_id: str, otp: str) -> dict:
         with self._lock:
