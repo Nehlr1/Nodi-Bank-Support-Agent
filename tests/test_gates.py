@@ -479,3 +479,65 @@ def test_thanks_or_goodbye_gets_a_closing_reply(chat, message, expected):
     c = chat(route("greeting"))
     result = c.say(message)
     assert expected in result.text and "assistant" not in result.text and result.handoff is None
+
+
+# Handoff summaries tell the human agent what is still open
+
+
+def test_accepted_handoff_offer_keeps_the_original_question_in_the_summary(chat):
+    c = chat(route(uncovered=True), route("continuation", summary="The customer accepted a human agent."))
+    c.say("What is the interest rate on a home loan?")
+    assert "home loan" in c.say("yes please").handoff["summary"]
+
+
+def test_handoff_summary_names_a_card_block_that_was_not_done(chat):
+    misleading = route("uncertain", escalations=["complaint"], summary="The customer confirmed blocking the card.")
+    c = chat(BLOCK, misleading, verified=RAHIM)
+    c.say("Block my card")
+    message = "Yes, but I also want to complain"
+    summary = c.say(message).handoff["summary"]
+    assert "Card block still needs confirmation." in summary
+    assert message in summary and "confirmed blocking" not in summary
+    assert c.bank.count("block_card") == 0
+
+
+def test_handoff_summary_says_when_the_customer_refused_the_card_block(chat):
+    c = chat(BLOCK, route("uncertain", escalations=["customer_request"], summary="Wants a human."), verified=RAHIM)
+    c.say("Block my card")
+    summary = c.say("No, don't block it. Get me a human").handoff["summary"]
+    assert "Customer declined the card block." in summary and "needs confirmation" not in summary
+
+
+def test_handoff_summary_names_an_open_card_block_when_the_models_are_down(chat):
+    c = chat(BLOCK, timeout_error(), verified=RAHIM)
+    c.say("Block my card")
+    assert "Card block still needs confirmation." in c.say("hmm").handoff["summary"]
+
+
+def test_long_message_during_a_block_question_keeps_the_key_facts_in_the_summary(chat):
+    fraud = route("uncertain", escalations=["suspected_fraud"], summary="Someone stole BDT 5000.")
+    c = chat(BLOCK, fraud, verified=RAHIM)
+    c.say("Block my card")
+    message = "I have been waiting a long time and I am upset. " * 6 + "Also someone stole 5000 taka"
+    summary = c.say(message).handoff["summary"]
+    assert "Card block still needs confirmation." in summary and "Someone stole BDT 5000." in summary
+
+
+def test_handoff_summary_names_a_request_waiting_for_verification(chat):
+    c = chat(BALANCE, route("uncertain", escalations=["customer_request"], summary="The customer wants a human."))
+    c.say("What is my balance?")
+    summary = c.say("Just get me a person").handoff["summary"]
+    assert summary == "Waiting request: account balance. The customer wants a human."
+
+
+def test_accepting_the_offer_is_cannot_answer_even_if_the_model_calls_it_a_customer_request(chat):
+    c = chat(route(uncovered=True), route("continuation", escalations=["customer_request"], summary="Accepted a human."))
+    c.say("What is the interest rate on a home loan?")
+    handoff = c.say("yes please").handoff
+    assert handoff["reason"] == "cannot_answer" and "home loan" in handoff["summary"]
+
+
+def test_a_complaint_still_wins_over_accepting_the_offer(chat):
+    c = chat(route(uncovered=True), route("continuation", escalations=["complaint", "customer_request"]))
+    c.say("What is the interest rate on a home loan?")
+    assert c.say("yes").handoff["reason"] == "complaint"

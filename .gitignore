@@ -4,3 +4,9 @@ doc/
 .venv/
 logs/
 __pycache__/
+/evals/results/*
+!/evals/results/openai_gpt-oss-120b-5eea3ab337fa.jsonl
+!/evals/results/openai_gpt-oss-120b-5eea3ab337fa.verdicts.jsonl
+!/evals/results/qwen_qwen3.8-27b-a15b30d8848a.jsonl
+!/evals/results/qwen_qwen3.8-27b-a15b30d8848a.verdicts.jsonl
+!/evals/results/review.json

@@ -1,5 +1,6 @@
 """JSON-lines telemetry with allowlisted fields and masked text."""
 
+import hashlib
 import json
 import logging
 import sys
@@ -53,7 +54,8 @@ class Logger:
         """Append one line of metadata. Outcomes and errors must use predefined codes."""
         record = {
             "timestamp": datetime.now(UTC).isoformat(timespec="milliseconds"),
-            "session_id": mask(session_id),
+            # Hashed: the API accepts the raw ID as proof of a verified session.
+            "session_id": hashlib.sha256(session_id.encode()).hexdigest()[:16],
             "event": mask(event),
         }
         for key, value in fields.items():

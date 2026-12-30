@@ -55,8 +55,8 @@ def test_event_keeps_metrics_and_drops_everything_else(tmp_path):
     logger.event("abcdef", "tool_call", tool="block_card", outcome="failed", tokens_out="482916")
     first, second = map(json.loads, path.read_text(encoding="utf-8").splitlines())
     assert datetime.fromisoformat(first.pop("timestamp")).tzinfo
+    assert first.pop("session_id") == second.pop("session_id")
     assert first == {
-        "session_id": "abcdef",
         "event": "model_call",
         "model": "openai/gpt-oss-120b",
         "tokens_in": 123456,
@@ -64,7 +64,6 @@ def test_event_keeps_metrics_and_drops_everything_else(tmp_path):
     }
     second.pop("timestamp")
     assert second == {
-        "session_id": "abcdef",
         "event": "tool_call",
         "tool": "block_card",
         "outcome": "failed",
@@ -107,3 +106,14 @@ def test_sdk_debug_logging_stays_off_with_groq_log_set():
         "    assert not logging.getLogger(name).isEnabledFor(logging.INFO), name"
     )
     subprocess.run([sys.executable, "-c", code], env={**os.environ, "GROQ_LOG": "debug"}, check=True)
+
+
+def test_session_id_is_logged_as_a_stable_hash(tmp_path):
+    # The API accepts the raw ID as proof of a verified session, so the log must not hold it.
+    path = tmp_path / "agent.jsonl"
+    logger = Logger(path)
+    for session_id in ("abcdef", "abcdef", "ghijkl"):
+        logger.event(session_id, "handoff")
+    text = path.read_text(encoding="utf-8")
+    first, again, other = (json.loads(line)["session_id"] for line in text.splitlines())
+    assert "abcdef" not in text and first == again != other
