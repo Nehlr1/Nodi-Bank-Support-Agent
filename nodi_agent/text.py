@@ -24,9 +24,11 @@ _TRAILING_AMOUNT = re.compile(r"(?:^|(?<=\d)\s+)\d+(?:\.\d+)?$")
 
 # Redaction also joins comma groups, except thousands-grouped amounts with a currency.
 _GROUPED = rf"\d{{1,3}}(?:,\d{{2,3}})+(?:\.\d{{1,2}})?(?!{_SEP}*,?\d)"
+_NUMBER_OR_OTP_BEFORE = re.compile(r"(?:\d|\b(?:otp|ওটিপি)\s*[:=]?)\s*$", re.I)
 _REDACT_RUN = re.compile(
     rf"(?P<amount>(?:\b(?:bdt|tk|taka)\.?|৳|টাকা)\s*{_GROUPED}"
-    rf"|{_GROUPED}\s*(?:(?:bdt|tk|taka)\b|৳|টাকা))"
+    # A currency marker between two numbers can label the second number.
+    rf"|{_GROUPED}\s*(?:(?:bdt|tk|taka)\b|৳|টাকা)(?!\.?\s*\d))"
     rf"|[+(]*\d+(?:(?:{_SEP}+|,|(?<=\b\d),\s+(?=\d\b))\d+)*",
     re.I,
 )
@@ -86,8 +88,8 @@ def _sensitive_runs(text: str, pattern: re.Pattern = _RUN, *, ignore_amounts: bo
     """Yield (match, reading) per long digit run; reading is None unless exactly one fits."""
     for match in pattern.finditer(text):
         before = max(0, match.start() - _LOOKBACK)
-        # In "5000 taka 482,916" the marker belongs to 5000, so 482,916 is still redacted.
-        if match.lastgroup == "amount" and not re.search(r"\d\s*$", text[before : match.start()]):
+        # An earlier number may own the currency marker. An OTP label takes precedence.
+        if match.lastgroup == "amount" and not _NUMBER_OR_OTP_BEFORE.search(text[before : match.start()]):
             continue
         run = match[0]
         # Currency labels identify an amount at the edge of a run. Split it only at whitespace.

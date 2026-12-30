@@ -141,6 +141,10 @@ def test_redact():
         ("5000 taka 123,456 7890", "5000 taka [ACCOUNT]"),
         ("5000 taka 482,916", "5000 [OTP]"),
         ("5000 taka    482,916", "5000 [OTP]"),
+        ("OTP 482,916 BDT 5,000 deducted twice", "OTP [OTP] BDT 5,000 deducted twice"),
+        ("ওটিপি ৪৮২,৯১৬ টাকা ৫,০০০ কেটেছে", "ওটিপি [OTP] টাকা ৫,০০০ কেটেছে"),
+        ("482,916 Tk. 5,000 deducted twice", "[OTP] Tk. 5,000 deducted twice"),
+        ("OTP: 482,916 taka", "OTP: [OTP]"),
         # Amounts with a currency stay readable.
         ("BDT 300,000 via NPSB", "BDT 300,000 via NPSB"),
         ("3,00,000.00 taka", "3,00,000.00 taka"),
